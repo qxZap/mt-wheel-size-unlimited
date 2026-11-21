@@ -263,6 +263,7 @@ static DWORD WINAPI run(LPVOID) {
     if (!cVeh || oTunings < 0 || tSize <= 0 || tValue < 0) { MT_LOG("no tuning layout -- tunings not logged"); return 0; }
     bool gates = findGates();
     for (int beat = 0;; beat++) {
+        if (api->stopping()) return 0;   // the game is closing: this thread ends with it
         bool sweep = gates && beat % 30 == 0;  // a table can load later than the last pass
         if (!sweep && !loggingOn()) { Sleep(1000); continue; }
         std::vector<Ref> v, tables;
